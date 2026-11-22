@@ -10,7 +10,7 @@ Developed an end-to-end pipeline to estimate Systolic (SBP) and Diastolic (DBP) 
 
 ## 🛠️ Key Research Points & Decisions
 * **Decision 1: Beat-level Feature Engineering**
-  - Synchronized PPG and ECG signals using the **Pan-Tompkins algorithm** to extract **Pulse Arrival Time (PAT)** sequences.
+  - Detected ECG and PPG peaks with **HeartPy** to extract **Pulse Arrival Time (PAT)** sequences. HeartPy was chosen over a Pan-Tompkins (PPG) · BioSPPy (ECG) combination because it gave a lower average MAE (5.51 vs 5.66).
 * **Decision 2: Hybrid Architecture (TST + MiniRocket)**
   - Integrated **MiniRocket** as a feature extractor to capture local temporal patterns, which reduced **MAE from 13.67 to 5.51** compared to the baseline TST model.
 * **Decision 3: Robustness against Outliers**

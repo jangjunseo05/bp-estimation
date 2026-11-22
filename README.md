@@ -12,7 +12,7 @@ VitalDB 데이터셋에서 **Time Series Transformer(TST)** 로 수축기 혈압
 
 ## 🛠️ 핵심 연구 포인트와 결정
 * **결정 1: 박동(beat) 단위 특징 추출**
-  - **Pan-Tompkins 알고리즘**으로 PPG와 ECG 신호를 동기화해 **맥파 도달 시간(PAT, Pulse Arrival Time)** 시퀀스를 추출했습니다.
+  - **HeartPy**로 ECG와 PPG의 피크를 검출해 **맥파 도달 시간(PAT, Pulse Arrival Time)** 시퀀스를 추출했습니다. Pan-Tompkins(PPG) · BioSPPy(ECG) 조합과 비교해 평균 MAE가 더 낮아(5.51 vs 5.66) HeartPy를 골랐습니다.
 * **결정 2: 하이브리드 구조 (TST + MiniRocket)**
   - 국소적인 시간 패턴을 잡아내는 특징 추출기로 **MiniRocket**을 결합해, 기본 TST 모델 대비 **MAE를 13.67에서 5.51로** 줄였습니다.
 * **결정 3: 이상치에 강한 학습**
