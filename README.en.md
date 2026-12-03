@@ -1,6 +1,8 @@
 # Non-invasive Blood Pressure Estimation via Multi-modal Signal Synchronization
 
 Further details regarding this project are available in the attached Presentation file!
+
+> The figures below are from the final presentation. The code in this repository is a later version extended toward the planned next step (arterial blood pressure waveform generation), so it does not include the SBP/DBP prediction and Huber loss experiments.
 &nbsp;<br>
 
 ## 📌 Project Overview
