@@ -16,9 +16,9 @@ Developed an end-to-end pipeline to estimate Systolic (SBP) and Diastolic (DBP) 
 * **Decision 2: Hybrid Architecture (TST + MiniRocket)**
   - Integrated **MiniRocket** as a feature extractor to capture local temporal patterns, which reduced **MAE from 13.67 to 5.51** compared to the baseline TST model.
 * **Decision 3: Robustness against Outliers**
-  - Adopted **Huber Loss** to mitigate the impact of sensor noise and physiological outliers, achieving a final MAE of **4.87 (SBP) / 4.25 (DBP)**.
+  - After tuning the peak-pairing tolerance to N=9 (average MAE 5.51 → 5.21), adopted **Huber Loss** to mitigate the impact of sensor noise and physiological outliers, achieving a final MAE of **4.87 (SBP) / 4.25 (DBP)**.
 
 ## 📊 Performance Visualization
-- **Prediction Error Distribution:** Concentrated near zero, confirming high reliability for medical AI applications.
+- **Prediction Error Distribution:** Errors are concentrated near zero (not validated against clinical standards).
   
 <img width="453" height="350" alt="스크린샷 2026-01-06 055828" src="https://github.com/user-attachments/assets/9d6051b7-b709-4793-918e-36a600abbeb0" />
