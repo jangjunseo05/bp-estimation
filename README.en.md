@@ -2,7 +2,7 @@
 
 Further details regarding this project are available in the attached Presentation file!
 
-> The figures below are from the final presentation. The code in this repository is a later version extended toward the planned next step (arterial blood pressure waveform generation), so it does not include the SBP/DBP prediction and Huber loss experiments.
+> The figures below are from the final presentation. The current code is a version in which some post-presentation improvements (such as arterial blood pressure waveform generation) were partly applied and then paused, so it may differ from the portfolio and slides.
 &nbsp;<br>
 
 ## 📌 Project Overview
