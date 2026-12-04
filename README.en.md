@@ -25,6 +25,7 @@ Developed an end-to-end pipeline to estimate Systolic (SBP) and Diastolic (DBP) 
 - Values close to the presented figures (4.87 / 4.25) appear only when ABP is included; with ECG · PPG alone the model is only slightly better than predicting the mean.
 - The peak-detector comparison, the MiniRocket gain, the N tuning and the Huber result below were all measured with ABP mixed in, so they cannot be used as evidence as they stand.
 - The original data and cleaning criteria were not kept, so this is not a rerun on the same data. Labels were the max / min of ABP within each segment (segments with implausible values excluded), and the loss was Huber (δ=5).
+- `data_loader.py` has since been fixed to pass only the ECG · PPG channels to MiniRocket. `transformer.pkl` is the 3-channel file saved at presentation time and is kept as a record.
 
 ## 🛠️ Key Research Points & Decisions (as presented)
 * **Decision 1: Beat-level Feature Engineering**

@@ -123,7 +123,8 @@ def process_file(file_path):
 
     try:
         data = np.load(file_path, mmap_mode='r').astype(np.float32)
-        features = global_transformer.transform(data).astype(np.float32)
+        # MiniRocket에는 ECG·PPG만 넣는다 (ABP는 정답을 구하는 신호이므로 입력에서 제외)
+        features = global_transformer.transform(data[:, :2, :]).astype(np.float32)
 
         # 시그널 분리
         ecg = data[:, 0, :]
@@ -178,7 +179,7 @@ def get_dataloaders(cfg):
     # MiniRocket 훈련
     transformer = MiniRocket()
     train_data = [np.load(os.path.join(root, f"{pid}.npy"), mmap_mode='r').astype(np.float32) for pid in train_ids]
-    transformer.fit(np.concatenate(train_data, axis=0))
+    transformer.fit(np.concatenate(train_data, axis=0)[:, :2, :])  # ECG·PPG만 (ABP 제외)
     del train_data
     gc.collect()
 
